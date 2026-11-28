@@ -209,22 +209,30 @@ function registerAssets() {
     })(root, '');
   }
 
+  // PostAsset.save()/remove() are async: the built-in `asset` generator reads
+  // the model as soon as the before_generate chain resolves, so the writes have
+  // to be awaited or the last few records land too late (the asset shows up on
+  // the second `hexo g`, not the first).
+  const pending = [];
+
   wanted.forEach((entry, id) => {
-    PostAsset.save({
+    pending.push(PostAsset.save({
       _id: id,
       post: entry.post._id,
       slug: entry.slug,
       modified: false,
       renderable: false
-    });
+    }));
   });
 
   // forget records whose files were deleted or that lost their declaration
   if (!hexo.config.post_asset_folder) {
     PostAsset.forEach((asset) => {
-      if (!wanted.has(String(asset._id))) asset.remove();
+      if (!wanted.has(String(asset._id))) pending.push(asset.remove());
     });
   }
+
+  return Promise.all(pending);
 }
 
 hexo.extend.filter.register('before_generate', registerAssets, 5);
