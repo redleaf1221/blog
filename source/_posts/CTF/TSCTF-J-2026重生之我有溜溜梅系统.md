@@ -1924,6 +1924,7 @@ RCX = 数据指针（原地读改写）,  R8 = 16 字节密钥指针,  EDX = 长
 
 1514 字节、467 条指令，是手写展开的 2 字 ARX（XTEA 家族）。开头这一段：
 
+```
 0000  test    edx, edx
 0002  jz      near ptr unk_200005E9
 0008  push    r12
@@ -1958,6 +1959,7 @@ RCX = 数据指针（原地读改写）,  R8 = 16 字节密钥指针,  EDX = 长
 006c  xor     edx, ebx
 006e  add     esi, edx
 0070  mov     ecx, esi
+```
 
 翻译过来就是
 
