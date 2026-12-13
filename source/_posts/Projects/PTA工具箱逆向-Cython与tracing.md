@@ -688,7 +688,9 @@ keygen有些长,看我的[PTAReverse](https://github.com/redleaf1221/PTAReverse)
 
 ![AI模型全半价](qq_at_relay.png "你在中转三小")
 
-你TM犯法了知不知道,比如[帮信罪](https://zh.wikipedia.org/zh-hans/%E5%B8%AE%E5%8A%A9%E4%BF%A1%E6%81%AF%E7%BD%91%E7%BB%9C%E7%8A%AF%E7%BD%AA%E6%B4%BB%E5%8A%A8%E7%BD%AA),三年以下有期徒刑或者拘役,并处或者单处罚金.
+你TM犯法[^10]了知不知道,比如[帮信罪](https://zh.wikipedia.org/zh-hans/%E5%B8%AE%E5%8A%A9%E4%BF%A1%E6%81%AF%E7%BD%91%E7%BB%9C%E7%8A%AF%E7%BD%AA%E6%B4%BB%E5%8A%A8%E7%BD%AA),三年以下有期徒刑或者拘役,并处或者单处罚金.
+
+[^10]: 个人观点,夸张修辞,不构成法律建议,不是审判,没有倡导网络暴力.图中只展示了国模,但是他的中转站是有GPT等的.
 
 ### 货币战争与梅
 
