@@ -13,7 +13,7 @@ timezone: ''
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://redleaf1221.github.io/
+url: https://redleaf1221.github.io/
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -128,3 +128,13 @@ marked:
     nofollow: false
   disableNunjucks: false
   descriptionLists: true
+
+# Atom feed (hexo-generator-feed)
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  content: false         # 只放摘要，不放全文
+  content_limit: 300     # 没有 excerpt 时的摘要长度（scripts/feed.js 会先塞纯文本摘要）
+  icon: /images/favicon.svg
+

@@ -29,6 +29,11 @@
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4 4 0 0 0-1.2-3.1c3.9-.4 5.2-2.6 5.2-5.6a5.5 5.5 0 0 0-1.5-3.8 4.7 4.7 0 0 0-.1-3.6s-1.1-.3-3.6 1.3a13 13 0 0 0-6.6 0C4.7 1.6 3.6 1.9 3.6 1.9a4.7 4.7 0 0 0-.1 3.6A5.5 5.5 0 0 0 2 9.3c0 3 1.3 5.2 5.2 5.6A4 4 0 0 0 6 17.7V22"/><path d="M9 19c-2.5.8-3-1.5-4.5-2"/></svg>
     </a>
     <% } %>
+    <% if (theme.rss) { %>
+    <a class="icon-btn" href="<%- url_for(theme.rss) %>" aria-label="RSS" title="RSS">
+      <%- partial('_partial/icon', { name: 'rss' }) %>
+    </a>
+    <% } %>
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
       <%- partial('_partial/icon', { name: 'sun' }) %>
       <%- partial('_partial/icon', { name: 'moon' }) %>

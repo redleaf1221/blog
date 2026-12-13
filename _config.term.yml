@@ -48,6 +48,9 @@ code_copy: true
 social:
   github: "https://www.github.com/redleaf1221"
 
+# 顶栏 RSS 图标（Github 右边）；留空则不显示
+rss: /atom.xml
+
 footer:
   since: 2026
   powered: true

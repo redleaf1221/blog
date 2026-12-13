@@ -8,10 +8,11 @@
 
 ## 依赖
 
-只用到 Hexo 自带能力，不需要额外插件（`hexo-renderer-ejs` 必须装）：
+主题本身只用到 Hexo 自带能力，不需要额外插件（`hexo-renderer-ejs` 必须装）。RSS 另加一个生成器：
 
 ```bash
 pnpm add hexo-renderer-ejs hexo-generator-index hexo-generator-archive hexo-generator-tag hexo-generator-category
+pnpm add hexo-generator-feed    # 只有要 RSS 才需要
 ```
 
 ## 启用
@@ -269,8 +270,38 @@ friends:
 | `reading_time` / `reading_speed` | 阅读时长估算 |
 | `code_copy` | 代码块复制按钮（脚本默认开启） |
 | `social.github` | 顶栏 GitHub 链接 |
+| `rss` | 顶栏 RSS 图标的目标地址（如 `/atom.xml`），留空不显示 |
 | `footer` | 版权起始年、ICP 备案号等 |
 | `footer_links` | 页脚额外链接 |
+
+## 订阅（RSS）
+
+用 `hexo-generator-feed` 生成 Atom，站点根目录的 `_config.yml`：
+
+```yaml
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  content: false         # 只放摘要：标题 / 链接 / 标签 / 摘要 / 日期
+  content_limit: 300
+  icon: /images/favicon.svg
+```
+
+摘要取文章自己的 `excerpt:`（front-matter 写的，或是 `<!-- more -->` 之前那段），压成一行纯文本；没写摘要的文章取正文前 300 字。`scripts/feed.js` 负责这一步——插件原生的兜底是直接截断 `post.content` 的原始 HTML，会把标签切成两半。
+
+顶栏那个 RSS 图标（GitHub 右边）由 `_config.term.yml` 控制，留空就不显示：
+
+```yaml
+rss: /atom.xml
+```
+
+产出 `public/atom.xml`，插件还会自动往每页 `<head>` 插 `<link rel="alternate" type="application/atom+xml">`，阅读器能自动发现，不用改模板。
+
+两个容易踩的点：
+
+- **`content: true` 时才有绝对链接问题**：全文模式下插件把 `post.content` 原样塞进 feed，文章里的图片是相对路径（`intro.png`），阅读器会解析成 `<站点>/intro.png` 而 404。`scripts/feed.js` 在 `after_generate` 里按每条 entry 的 permalink 把相对的 `src` / `href` 补成绝对地址；摘要模式下 feed 里没有 HTML，这段是空转。
+- **`url` 必须是真实站点地址**：feed 里的 `<id>`、`<link>`、`<icon>` 都由 `_config.yml` 的 `url` 拼出来。GitHub Pages 默认 HTTPS，写成 `https://` 更稳。
 
 ## 结构
 
@@ -310,7 +341,7 @@ themes/term/
 - 文件夹树由 `scripts/folders.js` 基于 `post.source` 的目录现场计算，只生成 `/articles/` 一个页面；文件夹本身没有路由，展开状态存在 `localStorage`。
 - 视图切换是 `fetch` + `DOMParser` 替换 `[data-tab-pane]`，没有整页刷新；失败时自动退回 `location.href`，禁用 JS 也能正常浏览。
 - 主题 i18n 只认 `languages/` 下真实存在的文件名；缺失时 Hexo 会回退到第一个已加载的语言。
-- `hexo-util` 的 `toc()` 直接吃渲染后的 HTML，配合 `IntersectionObserver` 做滚动高亮。
+- `hexo-util` 的 `toc()` 直接吃渲染后的 HTML，配合 `IntersectionObserver` 做滚动高亮。高亮取"过了阅读线的最后一个标题"；页面滚到底时强制点亮最后一项，否则最后一节短于视口时它永远够不到那条线。点击目录项时还会先"钉住"被点的那一项——跳转不一定真能把标题滚到阅读线上（页面已经到底了），只按位置判断就会停留在上一项；读者一滚动，钉子就松开，交回位置判定。标题带 `scroll-margin-top`，跳过去落在吸顶栏下方而不是被盖住。
 - 代码块配色随主题切换（`--code-bg` / `--tok-*` 令牌），浅色主题下不会出现深底深字。
 
 

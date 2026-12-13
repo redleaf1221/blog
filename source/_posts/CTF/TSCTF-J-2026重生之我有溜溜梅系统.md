@@ -8,6 +8,7 @@ tags:
     - ai
     - pwn
     - web
+    - python
 excerpt: 我用溜溜梅肘了新生赛.
 ---
 

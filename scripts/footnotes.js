@@ -121,7 +121,10 @@ const reference = {
     refCount.set(token.label, count);
     const id = count === 1 ? `fnref${n}` : `fnref${n}-${count}`;
 
-    return `<sup class="fn-ref" id="${id}"><a href="#fn${n}">${n}</a></sup>`;
+    // The number is drawn by CSS (`content: attr(data-n)`) instead of being
+    // text: a heading like `### 大漏其水[^7]` must not get "7" baked into its
+    // id, its TOC label or the plain-text summary.
+    return `<sup class="fn-ref" id="${id}"><a href="#fn${n}" data-n="${n}" aria-label="footnote ${n}"></a></sup>`;
   }
 };
 

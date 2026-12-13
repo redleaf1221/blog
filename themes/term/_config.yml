@@ -47,6 +47,9 @@ code_copy: true
 social:
   github: ""
 
+# RSS / Atom 订阅地址；留空则不显示顶栏图标（例如 /atom.xml）
+rss: ""
+
 footer:
   since: ""          # 留空则用当前年份
   powered: true
