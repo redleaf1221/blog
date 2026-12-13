@@ -503,7 +503,13 @@ def build(issue_date, days, sid, offset=0):
 
 ### qwerasdfzxcv
 
-那么,`qwerasdfzxcv`是什么呢?实际上,它就是已激活开关.
+那么,`qwerasdfzxcv`是什么呢?实际上,它就是已激活开关[^7].
+
+[^7]: 这两张图是在vSu1.0上利用死代码复现的v3.0界面.
+
+![qwerasdfzxcv=False时显示"还会拆包666"](su10_30_666.png "乐乐")
+
+![qwerasdfzxcv=True时成功初始化](su10_30_success.png "不乐乐")
 
 ```
 >>> util.qwerasdfzxcv = False
@@ -536,9 +542,9 @@ def validate_key(self):
 
 你以为我要再痛苦地使用大量tricks分析`.pyd`了?错误的,我在第一层,溜溜梅在大气层,而作者在地下室.
 
-### 大漏其水[^7]
+### 大漏其水[^8]
 
-[^7]: 指huge leak.
+[^8]: 指huge leak.
 
 在补完环境后,溜溜梅注意到`_internal/Tools/KeyValidator.pyd`的旁边,还有一个`KeyValidator.pyc`,它有13.3KB.
 
@@ -568,9 +574,9 @@ PyObject_CallFunctionObjArgs(decompress, mv, NULL);
 
 这是Cython的字符串压缩选项.编译时把整张常量表zlib压成一个blob塞进`.rdata`,import时解压,再逐个`PyUnicode_InternFromString`.
 
-`CYTHON_COMPRESS_STRINGS`是Cython 3.2.x引入的选项,在3.2.x之前,字符串压缩并不存在,默认明文.3.2.x,默认压缩方式是zlib,而3.3.x及以上则是LZSS[^8].
+`CYTHON_COMPRESS_STRINGS`是Cython 3.2.x引入的选项,在3.2.x之前,字符串压缩并不存在,默认明文.3.2.x,默认压缩方式是zlib,而3.3.x及以上则是LZSS[^9].
 
-[^8]: [Cython Changelog](https://cython.readthedocs.io/en/latest/src/changes.html)
+[^9]: [Cython Changelog](https://cython.readthedocs.io/en/latest/src/changes.html)
 
 vSu1.0是zlib,v3.0是无压缩,这也说明了vSu1.0确实比v3.0晚,其实一直分析反了.
 
