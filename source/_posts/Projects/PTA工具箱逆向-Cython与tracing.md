@@ -582,7 +582,7 @@ vSu1.0是zlib,v3.0是无压缩,这也说明了vSu1.0确实比v3.0晚,其实一�
 
 ### 本来没想降维打击
 
-很不幸的是,就在2026-12-12,完成这一部分时,[pylingual.io](pylingual.io)突发恶疾,523 Origin is unreachable.
+很不幸的是,就在2026-12-12,完成这一部分时,[pylingual.io](https://pylingual.io)突发恶疾,523 Origin is unreachable.
 
 于是直接本地部署[PyLingual](https://github.com/syssec-utd/pylingual),修复一个因为我不想用uv只想用conda和pip而代码里直接引用uvx的错误,即可反编译`.pyc`.
 
@@ -670,7 +670,7 @@ keygen有些长,看我的[PTAReverse](https://github.com/redleaf1221/PTAReverse)
 
 那这个PTA工具箱来自2025年,也就是他的高二.
 
-我知道你想共情,啊作者好可怜你不许说他.
+我知道你想共情,啊\~作者好可怜你不许说他\~.
 
 但是,如果你高三基本没时间,那你为什么还要接着播,然后在群里@全体 进行一个直播(这个管理是个机器人之类的,我不知道,我也不在乎):
 

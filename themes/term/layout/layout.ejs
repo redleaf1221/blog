@@ -6,7 +6,7 @@
 <head>
 <%- partial('_partial/head') %>
 </head>
-<body class="t-<%= page.pageType || page.layout || 'page' %><%= kind === 'post' ? '' : ' no-tabs' %><%= kind === 'plain' ? ' is-plain' : '' %>" data-home-title="<%= __('tab.home') %>" data-close-label="<%= __('tab.close') %>" data-page-kind="<%= kind %>">
+<body class="t-<%= page.pageType || page.layout || 'page' %><%= kind === 'post' ? '' : ' no-tabs' %><%= kind === 'plain' ? ' is-plain' : '' %>" data-home-title="<%= __('tab.home') %>" data-close-label="<%= __('tab.close') %>" data-page-kind="<%= kind %>" data-code-copy="<%= theme.code_copy === false ? '0' : '1' %>">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="app-shell">
     <%- partial('_partial/topbar') %>

@@ -1,0 +1,8 @@
+<% if (tocHtml) { %>
+<aside class="toc-rail" aria-label="<%= __('post.toc') %>">
+  <div class="toc-card">
+    <div class="toc-head"><%= __('post.toc') %></div>
+    <%- tocHtml %>
+  </div>
+</aside>
+<% } %>

@@ -52,14 +52,7 @@
         <%- bodyHtml %>
       </div>
     </div>
-    <% if (tocHtml) { %>
-    <aside class="toc-rail" aria-label="<%= __('post.toc') %>">
-      <div class="toc-card">
-        <div class="toc-head"><%= __('post.toc') %></div>
-        <%- tocHtml %>
-      </div>
-    </aside>
-    <% } %>
+    <%- partial('_partial/toc', { tocHtml: tocHtml }) %>
   </div>
 
   <footer class="post-foot">

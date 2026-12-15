@@ -266,10 +266,11 @@ friends:
 | `avatar` | 顶栏头像 URL，留空用作者首字母 |
 | `menu` | 顶栏视图，默认 文章 / 友链 / 关于（标签在侧栏，不在这里） |
 | `folder_tree` | 是否在文章页显示左侧文件夹树 |
+| `toc` | 右侧目录：`min_depth`（`auto` = 从正文实际使用的最浅标题开始，或写 1–6）、`levels`（从起始级别算起包含几级） |
 | `summary_length` | 列表卡片摘要长度（没有 `<!-- more -->` 时截断的字符数） |
 | `accent` | 强调色 |
 | `reading_time` / `reading_speed` | 阅读时长估算 |
-| `code_copy` | 代码块复制按钮（脚本默认开启） |
+| `code_copy` | 代码块复制按钮；设为 `false` 可关闭 |
 | `social.github` | 顶栏 GitHub 链接 |
 | `rss` | 顶栏 RSS 图标的目标地址（如 `/atom.xml`），留空不显示 |
 | `footer` | 版权起始年、ICP 备案号等 |
@@ -324,11 +325,13 @@ themes/term/
 │       ├── sidebar.ejs   侧栏：全部文章、按标签检索、搜索
 │       ├── tree.ejs      可折叠文件夹树
 │       ├── tabbar.ejs    标签条（服务端只渲染当前文章）
+│       ├── toc.ejs       右侧目录（文章页和静态页共用）
 │       ├── banner.ejs    视图页头
 │       ├── timeline.ejs  按年分组的时间线卡片
 │       └── head / footer / pager / icon …
 ├── scripts/
 │   ├── folders.js        文件夹树 + /articles/ 生成器 + 页面类型/导航辅助函数
+│   ├── toc.js            TOC 生成（唯一的数据源）
 │   └── permalink.js      把 URL 里的空格换成 -
 └── source/
     ├── css/term.css      设计令牌 + 深浅两套配色 + 三栏布局
@@ -342,7 +345,7 @@ themes/term/
 - 文件夹树由 `scripts/folders.js` 基于 `post.source` 的目录现场计算，只生成 `/articles/` 一个页面；文件夹本身没有路由，展开状态存在 `localStorage`。
 - 视图切换是 `fetch` + `DOMParser` 替换 `[data-tab-pane]`，没有整页刷新；失败时自动退回 `location.href`，禁用 JS 也能正常浏览。
 - 主题 i18n 只认 `languages/` 下真实存在的文件名；缺失时 Hexo 会回退到第一个已加载的语言。
-- `hexo-util` 的 `toc()` 直接吃渲染后的 HTML，配合 `IntersectionObserver` 做滚动高亮。高亮取"过了阅读线的最后一个标题"；页面滚到底时强制点亮最后一项，否则最后一节短于视口时它永远够不到那条线。点击目录项时还会先"钉住"被点的那一项——跳转不一定真能把标题滚到阅读线上（页面已经到底了），只按位置判断就会停留在上一项；读者一滚动，钉子就松开，交回位置判定。标题带 `scroll-margin-top`，跳过去落在吸顶栏下方而不是被盖住。
+- TOC 在构建时由 `scripts/toc.js` 调 `hexo-util` 的 `toc()` 生成，文章页和静态页共用 `_partial/toc.ejs`，浏览器不再生成目录。高亮只回答一个问题：哪一节在被读？规则是"过了阅读线的最后一个标题"，页面滚到底时点亮最后一项。标题的跳转落点由 CSS 的 `--anchor-offset` 决定，高亮脚本直接读取标题实际计算出的 `scroll-margin-top` 作为阅读线，不再在 CSS 和 JS 里各写一份魔法数字；点击后的标题本身就在阅读线上方，不需要额外"钉住"点击项。
 - 代码块配色随主题切换（`--code-bg` / `--tok-*` 令牌），浅色主题下不会出现深底深字。
 
 
