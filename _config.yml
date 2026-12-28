@@ -14,7 +14,7 @@ timezone: ''
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
 url: https://redleaf1221.github.io/
-permalink: :year/:month/:day/:title/
+permalink: :year/:month/:day/:name/   # :name = 文件名；文件夹只用于侧栏分组，不进 URL
 permalink_defaults:
 pretty_urls:
   trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
@@ -137,4 +137,3 @@ feed:
   content: false         # 只放摘要，不放全文
   content_limit: 300     # 没有 excerpt 时的摘要长度（scripts/feed.js 会先塞纯文本摘要）
   icon: /images/favicon.svg
-

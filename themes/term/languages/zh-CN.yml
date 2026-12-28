@@ -46,8 +46,6 @@ post:
   tags: 标签
   toc: 目录
   reading_time: 约 %s 分钟
-  prev: 上一篇
-  next: 下一篇
   back: 返回
   root_folder: 文章
 

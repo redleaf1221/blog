@@ -21,11 +21,13 @@ pnpm add hexo-generator-feed    # 只有要 RSS 才需要
 # _config.yml
 theme: term
 language: zh-CN      # 必须是 languages/ 里真实存在的文件名
-permalink: :year/:month/:day/:title/
+permalink: :year/:month/:day/:name/
 ```
 
 > `language` 写 `zh` 而不是 `zh-CN` 会让 Hexo 回退到主题里“第一个被加载的语言文件”，
 > 表现为页面上出现随机语言（阿拉伯语、孟加拉语……）。这是 Hexo 的 i18n 行为，不是主题 bug。
+
+> `permalink` 用 `:name`（文件名）而不是 `:title`：Hexo 对嵌套在 `source/_posts/子目录/` 的文章，`:title` 会把目录也写进 URL。用 `:name` 后文件夹只影响侧栏分组，URL 固定是 `/年/月/日/文件名/`。
 
 ## 两个互相独立的轴
 
@@ -184,11 +186,11 @@ assets/fonts/ui.woff2     ->  /fonts/ui.woff2
 | --- | --- | --- |
 | 顶栏 | 三个同级视图：**文章 / 友链 / 关于**。当前所在视图高亮 | 始终 |
 | 侧栏 | 文章浏览专属：全部文章、按标签检索、搜索、文件夹树 | 只在文章浏览视图（首页、文章、文件夹、标签、归档）；友链和关于不显示 |
-| 标签页（Tabs） | 已打开**文章**的切换条 | 至少打开一篇文章时；关掉最后一篇就整条隐藏 |
+| 标签页（Tabs） | 已打开**文章**的切换条 | 至少打开一篇文章时；关掉最后一篇就整条隐藏；友链和关于不显示 |
 
 要点：
 
-- **友链、关于不是标签页**。它们是和「文章浏览」同级的视图，点进去会替换内容区，不会在标签条里多出一个 tab。
+- **友链、关于不是标签页**。它们是和「文章浏览」同级的视图，点进去会替换内容区并隐藏标签条，不会在标签条里多出一个 tab；回到文章浏览时之前打开的标签仍然保留。
 - **标签也不是标签页**。标签入口在侧栏「按标签检索」，属于文章浏览的一部分。
 - 侧栏高亮会跟着走：在文章页会高亮该文章所属的文件夹，在标签页高亮「按标签检索」。
 - 标签页状态存在 `sessionStorage`，刷新不丢，关掉浏览器标签页就清空。
@@ -221,7 +223,7 @@ assets/fonts/ui.woff2     ->  /fonts/ui.woff2
 | `/tags/<tag>/` | `tag.ejs` | view | 单个标签，跨文件夹聚合 |
 | `/archives/` | `archive.ejs` | view | 按年归档 |
 | `/friends/` | `friends.ejs` | plain | 友链卡片，无侧栏 |
-| 其他 `page` | `page.ejs` | plain | 关于等静态页，无侧栏，带 TOC |
+| 其他 `page` | `page.ejs` | plain | 关于等静态页，无侧栏、无标签条，带 TOC |
 | 文章页 | `post.ejs` | post | 打开即成为一个 tab |
 
 `source/tags/index.md`：
@@ -314,7 +316,7 @@ themes/term/
 ├── layout/
 │   ├── layout.ejs        壳：顶栏 + 侧栏 + 标签条 + 内容区 + 页脚
 │   ├── index.ejs         欢迎页 + 时间线
-│   ├── post.ejs          文章页（正文 + TOC + 上一篇/下一篇）
+│   ├── post.ejs          文章页（正文 + TOC + 返回所在文件夹）
 │   ├── page.ejs          静态页（关于等，无侧栏）
 │   ├── articles.ejs      /articles/ 全部文章
 │   ├── tags.ejs / tag.ejs
@@ -341,7 +343,7 @@ themes/term/
 
 ## 实现备注
 
-- 页面类型由 `page_kind()` 判定，写进 `<body data-page-kind>` 和内容区的同名属性：`post` 进标签条，`view` 保留侧栏，`plain` 隐藏侧栏。前端导航时直接读新内容区的这个属性来决定行为。
+- 页面类型由 `page_kind()` 判定，写进 `<body data-page-kind>` 和内容区的同名属性：`post` 进标签条，`view` 保留侧栏，`plain` 隐藏侧栏和标签条。前端导航时直接读新内容区的这个属性来决定行为。
 - 文件夹树由 `scripts/folders.js` 基于 `post.source` 的目录现场计算，只生成 `/articles/` 一个页面；文件夹本身没有路由，展开状态存在 `localStorage`。
 - 视图切换是 `fetch` + `DOMParser` 替换 `[data-tab-pane]`，没有整页刷新；失败时自动退回 `location.href`，禁用 JS 也能正常浏览。
 - 主题 i18n 只认 `languages/` 下真实存在的文件名；缺失时 Hexo 会回退到第一个已加载的语言。
@@ -406,6 +408,7 @@ updated: 2026-10-24 12:00:00   # 可选；不写就不显示「更新于」
 | `code_speed` | `300` | 代码行 / 分钟（`0` = 代码完全不计入） |
 
 超过 60 分钟会自动显示成「约 2 小时 8 分钟」而不是「128 分钟」。
+
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。

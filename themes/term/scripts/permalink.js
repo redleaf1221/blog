@@ -4,13 +4,14 @@
 /**
  * Keep post URLs free of whitespace.
  *
- * A post nested in `source/_posts/TSCTF-J 2026/ez-sql.md` gets the permalink
- * `/2026/10/20/TSCTF-J 2026/ez-sql/`, and Hexo happily writes a directory with
- * a literal space in it. This filter slugifies every URL segment instead:
+ * Posts live in folders under `source/_posts/`, but the permalink uses `:name`
+ * (the file name only), so the folder never enters the URL. A file name may
+ * still contain spaces; this filter slugifies every URL segment:
  *
- *   /2026/10/20/TSCTF-J 2026/ez-sql/  ->  /2026/10/20/TSCTF-J-2026/ez-sql/
+ *   /2026/10/20/TSCTF-J 2026/  ->  /2026/10/20/TSCTF-J-2026/
  *
- * Folder names are untouched on disk — only the generated URL changes.
+ * Folder names and file names are untouched on disk — only the generated URL
+ * changes. The sidebar folder tree reads the source path, not this URL.
  */
 hexo.extend.filter.register('post_permalink', function (permalink) {
   if (typeof permalink !== 'string' || !/\s/.test(permalink)) return permalink;

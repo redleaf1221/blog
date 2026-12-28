@@ -55,23 +55,9 @@
     <%- partial('_partial/toc', { tocHtml: tocHtml }) %>
   </div>
 
+  <% if (crumbs.length) { %>
   <footer class="post-foot">
-    <div class="post-nav">
-      <% if (page.prev) { %>
-      <a class="post-nav-link is-prev" href="<%- url_for(page.prev.path) %>">
-        <span class="post-nav-label">← <%= __('post.prev') %></span>
-        <span class="post-nav-title"><%= page.prev.title %></span>
-      </a>
-      <% } %>
-      <% if (page.next) { %>
-      <a class="post-nav-link is-next" href="<%- url_for(page.next.path) %>">
-        <span class="post-nav-label"><%= __('post.next') %> →</span>
-        <span class="post-nav-title"><%= page.next.title %></span>
-      </a>
-      <% } %>
-    </div>
-    <% if (crumbs.length) { %>
     <a class="back-link" href="<%- url_for('/articles/') %>">← <%= __('post.root_folder') %></a>
-    <% } %>
   </footer>
+  <% } %>
 </article>
